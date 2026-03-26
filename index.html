@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="pt" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Works Folder Stack</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Cormorant+Garamond:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Manrope", sans-serif;
+      background: #e6e4dd !important;
+      color: #f4efe4;
+    }
+
+    .app-shell {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+      position: relative;
+      background: transparent;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .works-title {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.02em;
+    }
+
+    .folder-stack {
+      position: relative;
+      width: min(1200px, 99%);
+      margin: 0;
+      padding-top: 120px;
+      padding-bottom: 200px;
+      height: auto;
+      min-height: 950px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 0px;
+    }
+
+    .folder-card {
+      position: absolute;
+      width: 100%;
+      border-radius: 18px;
+      padding: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 10px 28px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      transition:
+        transform 0.48s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.48s ease;
+      transform-origin: center bottom;
+      overflow: visible;
+      isolation: isolate;
+      min-height: 220px;
+      cursor: pointer;
+    }
+
+    .folder-card[data-client="1"] {
+      background: linear-gradient(135deg, #ffc6de 0%, #ffb3d4 100%);
+      z-index: 1;
+      top: 120px;
+    }
+
+    .folder-card[data-client="2"] {
+      background: linear-gradient(135deg, #c6e7ff 0%, #a8d5ff 100%);
+      z-index: 2;
+      top: 180px;
+    }
+
+    .folder-card[data-client="3"] {
+      background: linear-gradient(135deg, #fffacc 0%, #fff5a8 100%);
+      z-index: 3;
+      top: 240px;
+    }
+
+    .folder-card[data-client="4"] {
+      background: linear-gradient(135deg, #d4f5e8 0%, #b3f0dd 100%);
+      z-index: 4;
+      top: 300px;
+    }
+
+    .folder-card[data-client="5"] {
+      background: linear-gradient(135deg, #f0d4ff 0%, #e6b3ff 100%);
+      z-index: 5;
+      top: 360px;
+    }
+
+    .folder-card[data-client="6"] {
+      background: linear-gradient(135deg, #ffd9c7 0%, #ffc4a8 100%);
+      z-index: 6;
+      top: 420px;
+    }
+
+    .folder-card[data-client="7"] {
+      background: linear-gradient(135deg, #d9b99b 0%, #c79f7a 100%);
+      z-index: 7;
+      top: 480px;
+    }
+
+    .folder-card[data-client="7"] .preview-strip {
+      display: none;
+    }
+
+    .folder-label {
+      position: absolute;
+      top: 8px;
+      left: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #000000;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      pointer-events: none;
+      z-index: 2;
+      transform-origin: top left;
+    }
+
+    .folder-card:hover .folder-label,
+    .folder-card:focus-within .folder-label {
+      transform: scaleY(calc(1 / 1.15));
+    }
+
+    .folder-card:hover,
+    .folder-card:focus-within {
+      transform: scaleY(1.15);
+      box-shadow:
+        0 32px 64px rgba(0,0,0,0.32),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .folder-card:hover .folder-inner,
+    .folder-card:focus-within .folder-inner {
+      transform: scaleY(calc(1 / 1.15));
+    }
+
+    .folder-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .folder-left {
+      padding-top: 0;
+    }
+
+    .client-index {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(60, 50, 40, 0.65);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .client-name {
+      color: #3c3228;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .client-meta {
+      margin-top: 6px;
+      color: rgba(60, 50, 40, 0.68);
+      max-width: 28ch;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .preview-strip {
+      display: flex;
+      position: relative;
+      height: 0;
+      margin-top: 0;
+      width: 100%;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .work-preview {
+      position: absolute;
+      width: 110px;
+      height: 140px;
+      border-radius: 2px;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transform: rotate(var(--rotation, 0deg)) translateY(140px);
+      opacity: 0;
+      transition:
+        transform 0.48s cubic-bezier(.2,.8,.2,1),
+        opacity 0.48s ease;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      bottom: 100%;
+      left: 40px;
+    }
+
+    .work-preview:nth-child(1) {
+      --rotation: -12deg;
+      width: 95px;
+      height: 125px;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.15));
+      left: 60%;
+    }
+
+    .work-preview:nth-child(2) {
+      --rotation: 8deg;
+      width: 110px;
+      height: 138px;
+      border: 1px dashed rgba(255, 255, 255, 0.6);
+      background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+      left: 72%;
+    }
+
+    .work-preview:nth-child(3) {
+      --rotation: -5deg;
+      width: 105px;
+      height: 132px;
+      border: 4px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(110deg, rgba(255,255,255,0.25), rgba(255,255,255,0.08));
+      left: 84%;
+    }
+
+    .preview-strip .work-preview:nth-child(n+3) {
+      display: none;
+    }
+
+    /* Client 1 - Melanina: left rotation */
+    .folder-card[data-client="1"] .work-preview:nth-child(1) {
+      --rotation: -18deg;
+      left: 58%;
+    }
+    .folder-card[data-client="1"] .work-preview:nth-child(2) {
+      --rotation: -8deg;
+      left: 70%;
+    }
+    .folder-card[data-client="1"] .work-preview:nth-child(3) {
+      --rotation: 6deg;
+      left: 82%;
+    }
+
+    /* Client 2 - 5D Denim: spread out more */
+    .folder-card[data-client="2"] .work-preview:nth-child(1) {
+      --rotation: 14deg;
+      left: 56%;
+    }
+    .folder-card[data-client="2"] .work-preview:nth-child(2) {
+      --rotation: -6deg;
+      left: 68%;
+    }
+    .folder-card[data-client="2"] .work-preview:nth-child(3) {
+      --rotation: 12deg;
+      left: 80%;
+    }
+
+    /* Client 3 - Ferroviário: mixed angles */
+    .folder-card[data-client="3"] .work-preview:nth-child(1) {
+      --rotation: -10deg;
+      left: 62%;
+    }
+    .folder-card[data-client="3"] .work-preview:nth-child(2) {
+      --rotation: 16deg;
+      left: 74%;
+    }
+    .folder-card[data-client="3"] .work-preview:nth-child(3) {
+      --rotation: -4deg;
+      left: 86%;
+    }
+
+    /* Client 4 - Framboesas: right lean */
+    .folder-card[data-client="4"] .work-preview:nth-child(1) {
+      --rotation: 20deg;
+      left: 60%;
+    }
+    .folder-card[data-client="4"] .work-preview:nth-child(2) {
+      --rotation: 8deg;
+      left: 72%;
+    }
+    .folder-card[data-client="4"] .work-preview:nth-child(3) {
+      --rotation: -14deg;
+      left: 84%;
+    }
+
+    /* Client 5 - Criação: asymmetric */
+    .folder-card[data-client="5"] .work-preview:nth-child(1) {
+      --rotation: -16deg;
+      left: 64%;
+    }
+    .folder-card[data-client="5"] .work-preview:nth-child(2) {
+      --rotation: 10deg;
+      left: 76%;
+    }
+    .folder-card[data-client="5"] .work-preview:nth-child(3) {
+      --rotation: -8deg;
+      left: 88%;
+    }
+
+    /* Client 6 - Académicos: overlapped angles */
+    .folder-card[data-client="6"] .work-preview:nth-child(1) {
+      --rotation: 12deg;
+      left: 59%;
+    }
+    .folder-card[data-client="6"] .work-preview:nth-child(2) {
+      --rotation: -14deg;
+      left: 71%;
+    }
+    .folder-card[data-client="6"] .work-preview:nth-child(3) {
+      --rotation: 6deg;
+      left: 83%;
+    }
+
+    .work-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .work-preview-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .work-preview-icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 8px;
+      opacity: 0.7;
+    }
+
+    .folder-card:hover .work-preview,
+    .folder-card:focus-within .work-preview {
+      opacity: 1;
+      transform: rotate(var(--rotation, 0deg)) translateY(0);
+    }
+
+    .folder-card .work-preview {
+      opacity: 0;
+      transform: rotate(var(--rotation, 0deg)) translateY(140px);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .preview-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(60, 50, 40, 0.72);
+      font-weight: 800;
+    }
+
+    .preview-title {
+      color: #2c2420;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .preview-line {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(60, 50, 40, 0.14);
+      margin-bottom: 6px;
+    }
+
+    .preview-line.short {
+      width: 65%;
+    }
+
+    .preview-line.mid {
+      width: 82%;
+    }
+
+    .preview-line.long {
+      width: 94%;
+    }
+
+    .hint-note {
+      color: rgba(244,239,228,0.66);
+      font-size: 0.92rem;
+    }
+
+    .folder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: rgba(60, 50, 40, 0.08);
+      color: #3c3228;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 10px;
+      border: 1px solid rgba(60, 50, 40, 0.15);
+    }
+
+    .folder-card:focus-within {
+      outline: 2px solid rgba(60, 50, 40, 0.3);
+      outline-offset: 3px;
+    }
+
+    .folder-trigger {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 3;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #e6e4dd;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 24px;
+    }
+
+    .preview-overlay.active {
+      display: flex;
+    }
+
+    .preview-content {
+      position: relative;
+      width: min(96vw, 1400px);
+      max-height: 92vh;
+      background: #111;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .preview-media-wrap {
+      width: 100%;
+      height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+    }
+
+    .preview-media-wrap img,
+    .preview-media-wrap video,
+    .preview-media-wrap iframe {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      display: block;
+    }
+
+    .preview-media-wrap iframe {
+      width: 100%;
+      height: 92vh;
+    }
+
+    .preview-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      gap: 20px;
+    }
+
+    .modal-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #3c3228;
+      font-family: "Cormorant Garamond", serif;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #3c3228;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.2);
+    }
+
+    .works-grid {
+      column-count: 3;
+      column-gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .works-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .works-grid {
+        column-count: 1;
+      }
+    }
+
+    .work-item {
+      background: rgba(60, 50, 40, 0.08);
+      border: 1px solid rgba(60, 50, 40, 0.15);
+      border-radius: 12px;
+      padding: 0;
+      text-align: center;
+      transition: all 0.2s ease;
+      overflow: hidden;
+      break-inside: avoid;
+      margin: 0 0 20px;
+    }
+
+    .work-item:hover {
+      background: rgba(60, 50, 40, 0.12);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .work-item-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .work-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #3c3228;
+      margin: 8px 0 0;
+      word-break: break-word;
+    }
+
+    .work-item-media {
+      width: 100%;
+      aspect-ratio: auto;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+    }
+
+    .work-item-media img,
+    .work-item-media video,
+    .work-item-media iframe {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      display: block;
+    }
+
+    .work-item-media iframe {
+      min-height: 360px;
+    }
+
+    .work-item-file-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #3c3228;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes stackIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .folder-stack {
+        min-height: 760px;
+      }
+
+      .folder-card[data-client="1"] {
+        top: 72px;
+      }
+
+      .folder-card[data-client="2"] {
+        top: 108px;
+      }
+
+      .folder-card[data-client="3"] {
+        top: 144px;
+      }
+
+      .folder-card[data-client="4"] {
+        top: 180px;
+      }
+
+      .folder-card[data-client="5"] {
+        top: 216px;
+      }
+
+      .folder-card[data-client="6"] {
+        top: 252px;
+      }
+
+      .folder-card[data-client="7"] {
+        top: 288px;
+      }
+
+      .preview-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .folder-card:hover,
+      .folder-card:focus-within {
+        transform: scaleY(1.12);
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full">
+  <div class="app-shell h-full w-full overflow-auto">
+   <div class="ambient-glow"></div>
+   <main class="relative z-10 w-full px-6 md:px-10">
+    <section class="mx-auto w-full max-w-6xl">
+     <div style="height: 60px;"></div>
+     <div style="height: 40px;"></div>
+     <section aria-label="Lista de clientes em pastas" class="folder-stack">
+      <article class="folder-layer">
+       <div class="folder-card" data-client="1">
+        <span class="folder-label">Melanina</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 1"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/046vijy7zj6fehjv0ge4k/1-c-pia.png?rlkey=y2zclic69ykae6ynohzg23dwe&st=zcmro8i2&raw=1" alt="Melanina" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/4ig7y6n7ud88idamcnj38/2.png?rlkey=yahjud3z7m9trtvbtbph3d1tx&st=m0ropp64&raw=1" alt="Melanina" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/syr59jtwqz6itqgxa0yna/3.png?rlkey=g40jxq97ddc0dh8p8wiskzhi1&st=p11xb4h6&raw=1" alt="Melanina" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="2">
+        <span class="folder-label">5D Denim</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 2"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/6syypbhys8unfvwmrwvmd/IMG_3578.jpg?rlkey=ev2rdxfqfkjvwuh5xe0v428i4&st=45e4u32k&raw=1" alt="IMG_3578" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/nj9tjpiulseuvu064bk62/IMG_3579.jpg?rlkey=5okoiov2gqq55tfvrx2q5rf7h&st=eoczoulw&raw=1" alt="IMG_3579" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/am8c7aqb7edh5lkw7ns0l/IMG_3581.jpg?rlkey=cg95kjdur0ihiq11wfp84k7bd&st=pim6ktsk&raw=1" alt="IMG_3581" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="3">
+        <span class="folder-label">Ferroviário</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 3"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <video src="https://www.dropbox.com/scl/fi/2pkaagiduc0qb80edgda0/garrafas-c-pia.mov?rlkey=o33j0w2qdkl5x0w3vt1cqaie7&st=7lj1adp8&raw=1" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+          <div class="work-preview">
+           <video src="https://www.dropbox.com/scl/fi/pcu7jay0vfmf4kj28cgp2/pov-combinado-de-marisco.mov?rlkey=vdm7p4an07bdctfcv3fwnuc6y&st=np632zfn&raw=1" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="video"></i>
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: rgba(60, 50, 40, 0.8);">
+             Vídeo
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="4">
+        <span class="folder-label">Framboesas</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 4"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/ias4q6ftc6m00ssejed5i/3.png?rlkey=c9lrttd4qggvw6b0tqu2d6f1s&st=4fhiqv4f&raw=1" alt="Framboesas" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/46lftkuhkv8ndx964v8ia/Captura-de-ecr-2026-03-26-s-15.04.17.png?rlkey=xz5w6td8aroga6ziivik1rplf&st=wddgd9qk&raw=1" alt="Framboesas" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="work-preview">
+           <img src="https://www.dropbox.com/scl/fi/cabjaybzaievw1ppzljru/Captura-de-ecr-2026-03-26-s-15.04.38.png?rlkey=i7hvosvc21a8rvtr9epp3cvx5&st=daam5xt9&raw=1" alt="Framboesas" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="5">
+        <span class="folder-label">Criação de Conteúdo</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 5"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <video src="https://www.dropbox.com/scl/fi/czhnhchyr285vy5m80ter/A-morning-in-the-countryside-with-my-favorite-new-product-Shiny-touchable-and-always-on-t.MP4?rlkey=w05kdway5t4c9snxf1ci2819v&st=nalf65jd&raw=1" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+          <div class="work-preview">
+           <video src="https://www.dropbox.com/scl/fi/ry5oflpcr1zvpsdqyqu26/Pov-You-already-have-the-perfect-bag-for-fall-jwpei_official-jwpei-jwpeiharlee.MP4?rlkey=0annaxmmi6092i7afjfo6xru9&st=2usuofkx&raw=1" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="video"></i>
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: rgba(60, 50, 40, 0.8);">
+             Conteúdo
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="6">
+        <span class="folder-label">Projetos Académicos</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 6"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="file-text"></i>
+            </div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: rgba(60, 50, 40, 0.8); line-height: 1.2;">
+             Brandbook Chilld
+            </div>
+           </div>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="file-text"></i>
+            </div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: rgba(60, 50, 40, 0.8); line-height: 1.2;">
+             Dossier Casablanca
+            </div>
+           </div>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="file-text"></i>
+            </div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: rgba(60, 50, 40, 0.8); line-height: 1.2;">
+             Revista Chilld
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+      <article class="folder-layer">
+       <div class="folder-card" data-client="7">
+        <span class="folder-label">Landing Pages</span> <button class="folder-trigger" aria-label="Ver trabalhos do cliente 7"></button>
+        <div class="folder-inner">
+         <div class="folder-left"></div>
+         <div class="preview-strip" aria-hidden="true">
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="monitor-smartphone"></i>
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: rgba(60, 50, 40, 0.8);">
+             Hero
+            </div>
+           </div>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="layout-template"></i>
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: rgba(60, 50, 40, 0.8);">
+             Seções
+            </div>
+           </div>
+          </div>
+          <div class="work-preview">
+           <div class="work-preview-content">
+            <div class="work-preview-icon">
+             <i data-lucide="mouse-pointer-click"></i>
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: rgba(60, 50, 40, 0.8);">
+             CTA
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </article>
+     </section>
+     <p class="hint-note mt-8">Dica: podes trocar os nomes dos clientes e dos trabalhos pelos teus projetos reais.</p>
+    </section>
+   </main>
+  </div><!-- Modal de Trabalhos -->
+  <div class="modal-overlay" id="worksModal">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h2 class="modal-title" id="modalTitle">Trabalhos</h2><button class="modal-close" id="modalClose" aria-label="Fechar modal"> <i data-lucide="x"></i> </button>
+    </div>
+    <div class="works-grid" id="worksGrid"></div>
+   </div>
+  </div>
+  <div class="preview-overlay" id="previewModal">
+   <div class="preview-content">
+    <button class="preview-close" id="previewClose" aria-label="Fechar preview">
+     <i data-lucide="x"></i>
+    </button>
+    <div class="preview-media-wrap" id="previewBody"></div>
+   </div>
+  </div>
+  <script>
+    function getIconForFile(fileName) {
+      const lower = fileName.toLowerCase();
+      if (lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm")) return "video";
+      if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp")) return "image";
+      if (lower.endsWith(".pdf")) return "file-text";
+      return "file";
+    }
+
+    function buildWorkItemsFromFolder(fileNames, folderPath) {
+      return fileNames.map((fileName) => ({
+        name: fileName,
+        icon: getIconForFile(fileName),
+        filePath: `${folderPath}/${fileName}`
+      }));
+    }
+
+    function toSafeMediaUrl(path) {
+      if (!path) return "";
+      if (/^https?:\/\//i.test(path)) return path;
+      return path
+        .split("/")
+        .map((segment, index) => (index === 0 && segment === "." ? "." : encodeURIComponent(segment)))
+        .join("/");
+    }
+
+    function getMediaMarkup(work) {
+      const lower = (work.name || "").toLowerCase();
+      const safePath = toSafeMediaUrl(work.filePath);
+
+      if (!safePath) {
+        return `
+          <div class="work-item-media">
+            <div class="work-item-file-fallback">
+              <i data-lucide="${work.icon || "file"}"></i>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") || lower.endsWith(".gif")) {
+        return `<div class="work-item-media"><img src="${safePath}" alt="${work.name}" onerror="this.closest('.work-item-media').innerHTML='<div class=&quot;work-item-file-fallback&quot;><i data-lucide=&quot;image-off&quot;></i></div>'; lucide.createIcons();"></div>`;
+      }
+
+      if (lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm")) {
+        return `<div class="work-item-media"><video src="${safePath}" muted autoplay loop playsinline preload="metadata" onerror="this.closest('.work-item-media').innerHTML='<div class=&quot;work-item-file-fallback&quot;><i data-lucide=&quot;video-off&quot;></i></div>'; lucide.createIcons();"></video></div>`;
+      }
+
+      if (lower.endsWith(".pdf")) {
+        return `<div class="work-item-media"><iframe src="${safePath}#view=FitH" title="${work.name}"></iframe></div>`;
+      }
+
+      if (/^https?:\/\//i.test(safePath)) {
+        return `
+          <div class="work-item-media">
+            <div class="work-item-file-fallback">
+              <i data-lucide="link-2"></i>
+              <div style="font-size:12px;max-width:90%;word-break:break-word;">${work.name || safePath}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="work-item-media">
+          <div class="work-item-file-fallback">
+            <i data-lucide="${work.icon || "file"}"></i>
+          </div>
+        </div>
+      `;
+    }
+
+    function getExpandedMediaMarkup(work) {
+      const lower = (work.name || "").toLowerCase();
+      const safePath = toSafeMediaUrl(work.filePath);
+      if (!safePath) return "";
+
+      if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") || lower.endsWith(".gif")) {
+        return `<img src="${safePath}" alt="${work.name}">`;
+      }
+
+      if (lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm")) {
+        return `<video src="${safePath}" controls muted autoplay loop playsinline></video>`;
+      }
+
+      if (lower.endsWith(".pdf")) {
+        return `<iframe src="${safePath}#view=FitH" title="${work.name}"></iframe>`;
+      }
+
+      if (/^https?:\/\//i.test(safePath)) {
+        window.open(safePath, "_blank", "noopener,noreferrer");
+        return "";
+      }
+
+      return `
+        <div class="work-item-file-fallback">
+          <i data-lucide="${work.icon || "file"}"></i>
+        </div>
+      `;
+    }
+
+    function isImageName(name) {
+      const lower = (name || "").toLowerCase();
+      return lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") || lower.endsWith(".gif");
+    }
+
+    function isVideoName(name) {
+      const lower = (name || "").toLowerCase();
+      return lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm");
+    }
+
+    function isPdfName(name) {
+      const lower = (name || "").toLowerCase();
+      return lower.endsWith(".pdf");
+    }
+
+    function getHoverPreviewCandidates(clientInfo, clientNum) {
+      const works = Array.isArray(clientInfo?.works) ? clientInfo.works : [];
+      const allowPdf = String(clientNum) === "6";
+      const imageWorks = works.filter((work) => isImageName(work.name) && work.filePath);
+      if (imageWorks.length >= 2) return imageWorks.slice(0, 2);
+
+      const mediaWorks = works.filter((work) => (allowPdf || !isPdfName(work.name)) && work.filePath);
+      if (mediaWorks.length >= 2) return mediaWorks.slice(0, 2);
+
+      return imageWorks.slice(0, 2);
+    }
+
+    function renderHoverPreviews() {
+      document.querySelectorAll(".folder-card").forEach((card) => {
+        const clientNum = card.getAttribute("data-client");
+        const clientInfo = clientsData[clientNum];
+        const previewEls = card.querySelectorAll(".preview-strip .work-preview");
+        const candidates = getHoverPreviewCandidates(clientInfo, clientNum);
+
+        previewEls.forEach((previewEl, index) => {
+          if (index > 1) return;
+          const work = candidates[index];
+          if (!work) {
+            previewEl.innerHTML = `
+              <div class="work-preview-content">
+                <div style="font-size: 0.72rem; font-weight: 700; color: rgba(60, 50, 40, 0.8);">
+                  ${clientInfo?.name || "Cliente"}
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          if (isImageName(work.name) && work.filePath) {
+            previewEl.innerHTML = `<img src="${toSafeMediaUrl(work.filePath)}" alt="${work.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+            return;
+          }
+
+          if (isVideoName(work.name) && work.filePath) {
+            previewEl.innerHTML = `<video src="${toSafeMediaUrl(work.filePath)}" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>`;
+            return;
+          }
+
+          if (/^https?:\/\//i.test(work.filePath || "")) {
+            const previewUrl = `https://image.thum.io/get/width/800/noanimate/${work.filePath}`;
+            previewEl.innerHTML = `<img src="${previewUrl}" alt="${work.name}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.closest('.work-preview').innerHTML='<div class=&quot;work-preview-content&quot;><div class=&quot;work-preview-icon&quot;><i data-lucide=&quot;link-2&quot;></i></div><div style=&quot;font-size:0.66rem;font-weight:700;color:rgba(60,50,40,0.8);line-height:1.2;&quot;>${(work.name || "").slice(0, 34)}</div></div>'; lucide.createIcons();">`;
+            return;
+          }
+
+          if (String(clientNum) === "6" && isPdfName(work.name) && work.filePath) {
+            previewEl.innerHTML = `<iframe src="${toSafeMediaUrl(work.filePath)}#view=FitH" title="${work.name}" style="width:100%;height:100%;border:0;display:block;"></iframe>`;
+            return;
+          }
+
+          previewEl.innerHTML = `
+            <div class="work-preview-content">
+              <div class="work-preview-icon">
+                <i data-lucide="${work.icon || "file"}"></i>
+              </div>
+              <div style="font-size: 0.66rem; font-weight: 700; color: rgba(60, 50, 40, 0.8); line-height: 1.2;">
+                ${(work.name || "").slice(0, 44)}
+              </div>
+            </div>
+          `;
+        });
+      });
+    }
+
+    // Dados dos clientes e seus trabalhos
+    const clientsData = {
+      1: {
+        name: "Melanina",
+        works: [
+          {
+            name: "1 - cópia.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/046vijy7zj6fehjv0ge4k/1-c-pia.png?rlkey=y2zclic69ykae6ynohzg23dwe&st=zcmro8i2&raw=1"
+          },
+          {
+            name: "1.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/rl8edeodhekv0wqhu1uzv/1.png?rlkey=ex5wen7g49lcco7ln33yeiw4t&st=hcq9cauq&raw=1"
+          },
+          {
+            name: "10.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/o0wvgx20n33zwpvkydtt2/10.png?rlkey=haa2udrozo3j5asu3bs4pqe7i&st=9qbqifpl&raw=1"
+          },
+          {
+            name: "2 - cópia.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/5rrz3meigxcc8d26wn113/2-c-pia.png?rlkey=knikz35p305c8e7ig1g0y4phm&st=xls05d60&raw=1"
+          },
+          {
+            name: "2.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/4ig7y6n7ud88idamcnj38/2.png?rlkey=yahjud3z7m9trtvbtbph3d1tx&st=m0ropp64&raw=1"
+          },
+          {
+            name: "3.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/syr59jtwqz6itqgxa0yna/3.png?rlkey=g40jxq97ddc0dh8p8wiskzhi1&st=p11xb4h6&raw=1"
+          },
+          {
+            name: "4.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/dp0h8pmbug2l4wtu9f2nw/4.png?rlkey=tjk9ubvzvbnzrgttfzqbg24lt&st=2k75h517&raw=1"
+          },
+          {
+            name: "5 - cópia.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/7cow0vpyau8t9y9y2nwqv/5-c-pia.png?rlkey=r9osjc1mc1if1edp5lsneoq3r&st=cukj5boc&raw=1"
+          },
+          {
+            name: "5.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/bcj3xmh8i3soc9alzabt9/5.png?rlkey=nbptrws5u00i11qyuv1k52j2q&st=9n9ffe73&raw=1"
+          },
+          {
+            name: "6 - cópia.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/wxx8es2wt7up3ywcxv2h8/6-c-pia.png?rlkey=iq5wzmxwvrhrwo8o464uxrc5d&st=quh4nddn&raw=1"
+          },
+          {
+            name: "6.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/m09bhs46ozuy5zgylnm8i/6.png?rlkey=8wzozg0zhybw8qnrnyz6tduge&st=vhrp054x&raw=1"
+          },
+          {
+            name: "7 - cópia.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/nvh2xx8ahiofwhhfi3w4n/7-c-pia.png?rlkey=j8k9a7ci2of4k52pvwwmv362r&st=8jz8i5vt&raw=1"
+          },
+          {
+            name: "7.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/dpvyh6z7jnn5dx2ox6bhz/7.png?rlkey=5s1fkzlclwkt4widaf4pxsxgp&st=b1zw9hd1&raw=1"
+          },
+          {
+            name: "8.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/8isp1zqgbdabgz7m9jtag/8.png?rlkey=20t1jivjt40cig19sigcl9fhk&st=hv8s0829&raw=1"
+          },
+          {
+            name: "The countdown has begun.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/l0u1vabbe2ro2b8nvc3h9/The-countdown-has-begun-On-November-12th-we-launch-this-noble-collection.-Pieces-designed-with.MP4?rlkey=kni33j5gt90nvqx2pc9117cu1&st=8kcc2va7&raw=1"
+          },
+          {
+            name: "hearts.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/dc8a5po1yuumfdjddfhtd/.MP4?rlkey=0jtygjv0cxodwutztms2m146y&st=6ml3ximw&raw=1"
+          }
+        ]
+      },
+      2: {
+        name: "5D Denim",
+        works: [
+          {
+            name: "Celebrating Women's Equality Day.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/v26l1282mvs1ht0ic7cvn/Celebrating-Women-s-Equality-Day-with-our-incredible-team-Today-we-honor-the-strength-and.MP4?rlkey=973bohxe1cqupxdz4iwpgayxa&st=tj4lj14e&raw=1"
+          },
+          {
+            name: "ChatGPT Image 8_04_2025, 10_04_07.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/a4vg1bdk3ee2v83xjrt1w/ChatGPT-Image-8_04_2025-10_04_07.png?rlkey=s6lemmq9g1e63ajfgq2gta0y7&st=kuu4r9lk&raw=1"
+          },
+          {
+            name: "Discover how a day with a 5D Commercial Assistant is like.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/yqwxqf40diai8xzhmchiu/Discover-how-a-day-with-a-5D-Commercial-Assistant-is-like..MP4?rlkey=6x6mzbv7ztq7tg169qoxt13al&st=4ishl1yx&raw=1"
+          },
+          {
+            name: "IMG_3578.jpg",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/6syypbhys8unfvwmrwvmd/IMG_3578.jpg?rlkey=ev2rdxfqfkjvwuh5xe0v428i4&st=45e4u32k&raw=1"
+          },
+          {
+            name: "IMG_3579.jpg",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/nj9tjpiulseuvu064bk62/IMG_3579.jpg?rlkey=5okoiov2gqq55tfvrx2q5rf7h&st=eoczoulw&raw=1"
+          },
+          {
+            name: "IMG_3581.jpg",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/am8c7aqb7edh5lkw7ns0l/IMG_3581.jpg?rlkey=cg95kjdur0ihiq11wfp84k7bd&st=pim6ktsk&raw=1"
+          },
+          {
+            name: "We put love into every detail.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/5f0h2iroig2bx8pwt1ewu/We-put-love-into-every-detail-our-passion-for-finesse-makes-each-piece-unique-because-exclusivi.MP4?rlkey=u7fkh6car82xldjgxo8jkfiud&st=hzp7rzgq&raw=1"
+          },
+          {
+            name: "video promocional 5d.mov",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/03kbt6kh2apaujknkdhvo/video-promocional-5d.mov?rlkey=r4l894wmc02r3x4sfcyq05pzz&st=3l3evbfk&raw=1"
+          }
+        ]
+      },
+      3: {
+        name: "Ferroviário",
+        works: [
+          {
+            name: "Menu O Ferroviário.pdf",
+            icon: "file-text",
+            filePath: "https://www.dropbox.com/scl/fi/byetaapx8rodo2jfgl4a1/Menu-O-Ferrovi-rio.pdf?rlkey=1qmo490pjrohfbfk6byx9z6h0&st=2e1nk126&raw=1"
+          },
+          {
+            name: "garrafas - cópia.mov",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/2pkaagiduc0qb80edgda0/garrafas-c-pia.mov?rlkey=o33j0w2qdkl5x0w3vt1cqaie7&st=7lj1adp8&raw=1"
+          },
+          {
+            name: "pov combinado de marisco.mov",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/pcu7jay0vfmf4kj28cgp2/pov-combinado-de-marisco.mov?rlkey=vdm7p4an07bdctfcv3fwnuc6y&st=np632zfn&raw=1"
+          },
+          {
+            name: "take1 - cópia.mov",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/3h129ks3ivilnzk3dz5mk/take1-c-pia.mov?rlkey=wht10cdz08ufsh99rukqqa6uv&st=mybxlnv9&raw=1"
+          }
+        ]
+      },
+      4: {
+        name: "Framboesas",
+        works: [
+          {
+            name: "3.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/ias4q6ftc6m00ssejed5i/3.png?rlkey=c9lrttd4qggvw6b0tqu2d6f1s&st=4fhiqv4f&raw=1"
+          },
+          {
+            name: "Captura de ecrã 15.04.17.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/46lftkuhkv8ndx964v8ia/Captura-de-ecr-2026-03-26-s-15.04.17.png?rlkey=xz5w6td8aroga6ziivik1rplf&st=wddgd9qk&raw=1"
+          },
+          {
+            name: "Captura de ecrã 15.04.38.png",
+            icon: "image",
+            filePath: "https://www.dropbox.com/scl/fi/cabjaybzaievw1ppzljru/Captura-de-ecr-2026-03-26-s-15.04.38.png?rlkey=i7hvosvc21a8rvtr9epp3cvx5&st=daam5xt9&raw=1"
+          },
+          {
+            name: "FRAMBOO FINAL - cópia.mov",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/rnq4j0c60rhtb6dibb1o6/FRAMBOO-FINAL-c-pia.mov?rlkey=gc7wqsuzpgbdynsgap4wgc9n3&st=b0nun2jy&raw=1"
+          },
+          {
+            name: "snapinsta.com.br-69c47ae0d81b5.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/cko3i8zxw2gwb1udwv6y5/snapinsta.com.br-69c47ae0d81b5.MP4?rlkey=9seiafg2go7jcnl0lq1qftrq5&st=ks6cu5jd&raw=1"
+          },
+          {
+            name: "snapinsta.com.br-69c47be102f5d.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/r0pa2qpc79g1wpjuv6x9z/snapinsta.com.br-69c47be102f5d.MP4?rlkey=om8k7xr4h0lrm5qcyp2kwt87p&st=cg7788g7&raw=1"
+          }
+        ]
+      },
+      5: {
+        name: "Criação de Conteúdo",
+        works: [
+          {
+            name: "Busy is a privilege.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/ev4t0ro8jz40j41erq38l/Busy-is-a-privilege-Neste-dia-consegui-ter-uma-manh-mais-calma-como-n-o-tenho-aulas-se.MP4?rlkey=smov0knaesvaxliin0tiddm0k&st=mzon5vbb&raw=1"
+          },
+          {
+            name: "A morning in the countryside.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/czhnhchyr285vy5m80ter/A-morning-in-the-countryside-with-my-favorite-new-product-Shiny-touchable-and-always-on-t.MP4?rlkey=w05kdway5t4c9snxf1ci2819v&st=nalf65jd&raw=1"
+          },
+          {
+            name: "My daily essentials.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/9qhif6jeshgs8re36ej02/My-daily-essentials-emebeautyofficial-burgaofficial-and-my-new-fav-gummy-s-fredericaofficia.MP4?rlkey=1c4skid1r7bn3ut04gn6pd3pa&st=6in0vnks&raw=1"
+          },
+          {
+            name: "O KFC já abriu no Espaço Guimarães.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/2i7l4gk1zn1amc8t05qph/O-kfcportugal-j-abriu-no-Espa-o-Guimar-es-Chegou-a-fus-o-perfeita-entre-sabor-e-poder-S-f.MP4?rlkey=ifauf5u5p6s21ta1blzcywd5r&st=ku8h6rxm&raw=1"
+          },
+          {
+            name: "Pov- The perfect bag for fall.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/ry5oflpcr1zvpsdqyqu26/Pov-You-already-have-the-perfect-bag-for-fall-jwpei_official-jwpei-jwpeiharlee.MP4?rlkey=0annaxmmi6092i7afjfo6xru9&st=2usuofkx&raw=1"
+          },
+          {
+            name: "Still don't know what to wear.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/n5yol8t2ut93i5lrvo9qx/Still-don-t-know-what-to-wear-this-New-Year-s-Eve-lefties-has-the-solution-A-thousand-pieces-t.MP4?rlkey=omycvg0u9e8p7nafxy96pj63e&st=aiwk8bit&raw=1"
+          },
+          {
+            name: "Um dia comigo ao volante do Dongfeng Box.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/uwsaet48jhztoxnvbve5t/Um-dia-comigo-ao-volante-do-Dongfeng-Box-dongfeng.portugal.MP4?rlkey=0kt6rc9tetudatyduixmnwj0e&st=w3571wq9&raw=1"
+          },
+          {
+            name: "Warning - Call all your besties.MP4",
+            icon: "video",
+            filePath: "https://www.dropbox.com/scl/fi/5hib3vop54bicv4852vv8/Warning-Call-all-your-besties-dress-your-glitter-clothes-it-s-cocktails-and-Sparkling-Ros.MP4?rlkey=msfs990fqxds8ejzuflu4eyyq&st=15k9u033&raw=1"
+          }
+        ]
+      },
+      6: {
+        name: "Projetos Académicos",
+        works: [
+          {
+            name: "Brandbook Chilld.pdf",
+            icon: "file-text",
+            filePath: "https://www.dropbox.com/scl/fi/v4execwolmfaq5naq2rlf/Brandbook-Chilld.pdf?rlkey=lowtoa8o9175i7d77d3kgsfw8&st=hn71vztc&raw=1"
+          },
+          {
+            name: "DOSSIER CASABLANCA X MARGÃO.pdf",
+            icon: "file-text",
+            filePath: "https://www.dropbox.com/scl/fi/lk8w025vlhr4u1gwgvewi/DOSSIER-CASABLANCA-X-MARG-O.pdf?rlkey=x34qaygxs8d0mdhzb9icakuww&st=xmk7robp&raw=1"
+          },
+          {
+            name: "Revista chilld.pdf",
+            icon: "file-text",
+            filePath: "https://www.dropbox.com/scl/fi/m9yn4by6vusdmifmujriy/Revista-chilld.pdf?rlkey=d3yz9u02h1fk7i1xpu2lmi2v8&st=hjef97gz&raw=1"
+          }
+        ]
+      },
+      7: {
+        name: "Landing Pages",
+        works: [
+          {
+            name: "https://wonderful-hummingbird-6e8e4c.netlify.app",
+            icon: "link-2",
+            filePath: "https://wonderful-hummingbird-6e8e4c.netlify.app"
+          },
+          {
+            name: "https://5ddenimdevolpment.carrd.co",
+            icon: "link-2",
+            filePath: "https://5ddenimdevolpment.carrd.co"
+          }
+        ]
+      }
+    };
+
+    const defaultConfig = {
+      background_color: "#0d1117",
+      folder_1_color: "#ffc6de",
+      folder_2_color: "#c6e7ff",
+      folder_3_color: "#fffacc",
+      folder_4_color: "#d4f5e8",
+      folder_5_color: "#f0d4ff",
+      folder_6_color: "#ffd9c7",
+      folder_7_color: "#d9b99b",
+      text_color: "#f7f2e7",
+      primary_action_color: "#d7bc81",
+      secondary_action_color: "#241506",
+      font_family: "Cormorant Garamond",
+      font_size: 18,
+      section_title: "My Works",
+      section_subtitle: "Uma seleção de clientes e projetos apresentados como um arquivo vivo: passa por cima de cada pasta para revelar alguns dos trabalhos."
+    };
+
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionSubtitle = document.getElementById("sectionSubtitle");
+    const bodyEl = document.body;
+    const folderCards = Array.from(document.querySelectorAll(".folder-card"));
+    const clientNames = Array.from(document.querySelectorAll(".client-name"));
+    const clientMeta = Array.from(document.querySelectorAll(".client-meta"));
+    const previewTitles = Array.from(document.querySelectorAll(".preview-title"));
+    const previewTags = Array.from(document.querySelectorAll(".preview-tag"));
+    const badges = Array.from(document.querySelectorAll(".folder-badge"));
+    const indexLabels = Array.from(document.querySelectorAll(".client-index"));
+
+    function applyConfig(config) {
+      const merged = { ...defaultConfig, ...config };
+      const baseSize = merged.font_size || defaultConfig.font_size;
+      const fontStackPrimary = `"${merged.font_family}", "Cormorant Garamond", Georgia, serif`;
+      const fontStackSecondary = `"${merged.font_family}", "Manrope", "Segoe UI", sans-serif`;
+
+      bodyEl.style.background =
+        `radial-gradient(circle at 20% 20%, rgba(212,175,55,0.12), transparent 28%), radial-gradient(circle at 80% 10%, rgba(255,255,255,0.06), transparent 22%), linear-gradient(135deg, ${merged.background_color} 0%, #151b23 45%, #0b0f14 100%)`;
+
+      if (sectionTitle) {
+        sectionTitle.textContent = merged.section_title || defaultConfig.section_title;
+        sectionTitle.style.color = merged.text_color;
+        sectionTitle.style.fontFamily = fontStackPrimary;
+        sectionTitle.style.fontSize = `${baseSize * 3.1}px`;
+      }
+
+      if (sectionSubtitle) {
+        sectionSubtitle.textContent = merged.section_subtitle || defaultConfig.section_subtitle;
+        sectionSubtitle.style.color = merged.text_color;
+        sectionSubtitle.style.fontFamily = fontStackSecondary;
+        sectionSubtitle.style.fontSize = `${baseSize}px`;
+      }
+
+      folderCards.forEach((card) => {
+        const clientNum = card.getAttribute("data-client");
+        const colorKey = `folder_${clientNum}_color`;
+        const folderColor = merged[colorKey] || defaultConfig[colorKey];
+        card.style.background = `linear-gradient(135deg, ${folderColor} 0%, ${folderColor}dd 100%)`;
+        card.style.color = merged.secondary_action_color;
+      });
+
+      clientNames.forEach((el) => {
+        el.style.color = merged.secondary_action_color;
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 2}px`;
+      });
+
+      clientMeta.forEach((el) => {
+        el.style.color = "rgba(45, 29, 7, 0.76)";
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      previewTitles.forEach((el) => {
+        el.style.color = merged.text_color;
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.82}px`;
+      });
+
+      previewTags.forEach((el) => {
+        el.style.color = merged.primary_action_color;
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.55}px`;
+      });
+
+      badges.forEach((el) => {
+        el.style.color = merged.secondary_action_color;
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.72}px`;
+      });
+
+      indexLabels.forEach((el) => {
+        el.style.color = "rgba(45, 29, 7, 0.72)";
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.66}px`;
+      });
+
+      document.querySelectorAll(".text-\\[0\\.78rem\\]").forEach((el) => {
+        el.style.color = merged.primary_action_color;
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.66}px`;
+      });
+
+      document.querySelectorAll(".hint-note").forEach((el) => {
+        el.style.color = "rgba(244,239,228,0.66)";
+        el.style.fontFamily = fontStackSecondary;
+        el.style.fontSize = `${baseSize * 0.82}px`;
+      });
+
+      document.querySelectorAll("[data-lucide]").forEach((icon) => {
+        icon.style.color = merged.primary_action_color;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.folder_1_color || defaultConfig.folder_1_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_1_color: value });
+              }
+            },
+            {
+              get: () => config.folder_2_color || defaultConfig.folder_2_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_2_color: value });
+              }
+            },
+            {
+              get: () => config.folder_3_color || defaultConfig.folder_3_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_3_color: value });
+              }
+            },
+            {
+              get: () => config.folder_4_color || defaultConfig.folder_4_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_4_color: value });
+              }
+            },
+            {
+              get: () => config.folder_5_color || defaultConfig.folder_5_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_5_color: value });
+              }
+            },
+            {
+              get: () => config.folder_6_color || defaultConfig.folder_6_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_6_color: value });
+              }
+            },
+            {
+              get: () => config.folder_7_color || defaultConfig.folder_7_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ folder_7_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["section_title", config.section_title || defaultConfig.section_title],
+          ["section_subtitle", config.section_subtitle || defaultConfig.section_subtitle]
+        ])
+      });
+    }
+
+    applyConfig(defaultConfig);
+    renderHoverPreviews();
+
+    // Event listeners para abrir o modal
+    document.querySelectorAll(".folder-trigger").forEach((button) => {
+      button.addEventListener("click", function (e) {
+        e.preventDefault();
+        const card = this.closest(".folder-card");
+        const clientNum = card.getAttribute("data-client");
+        const clientInfo = clientsData[clientNum];
+
+        if (clientInfo) {
+          const modal = document.getElementById("worksModal");
+          const modalTitle = document.getElementById("modalTitle");
+          const worksGrid = document.getElementById("worksGrid");
+
+          modalTitle.textContent = clientInfo.name;
+          worksGrid.innerHTML = "";
+
+          clientInfo.works.forEach((work) => {
+            const workEl = document.createElement("div");
+            workEl.className = "work-item";
+            workEl.innerHTML = `
+              ${getMediaMarkup(work)}
+            `;
+            workEl.addEventListener("click", () => {
+              const isExternalLink = /^https?:\/\//i.test(work.filePath || "");
+              const isMedia = isVideoName(work.name) || isImageName(work.name) || isPdfName(work.name);
+              if (isExternalLink && !isMedia) {
+                window.open(work.filePath, "_blank", "noopener,noreferrer");
+                return;
+              }
+              const previewModal = document.getElementById("previewModal");
+              const previewBody = document.getElementById("previewBody");
+              previewBody.innerHTML = getExpandedMediaMarkup(work);
+              previewModal.classList.add("active");
+              lucide.createIcons();
+            });
+            worksGrid.appendChild(workEl);
+          });
+
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+          lucide.createIcons();
+        }
+      });
+    });
+
+    // Fechar modal ao clicar no botão X
+    document.getElementById("modalClose").addEventListener("click", function () {
+      document.getElementById("worksModal").classList.remove("active");
+      document.body.style.overflow = "";
+    });
+
+    // Fechar modal ao clicar no fundo escuro
+    document.getElementById("worksModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        this.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    });
+
+    document.getElementById("previewClose").addEventListener("click", function () {
+      const previewModal = document.getElementById("previewModal");
+      const previewBody = document.getElementById("previewBody");
+      previewModal.classList.remove("active");
+      previewBody.innerHTML = "";
+    });
+
+    document.getElementById("previewModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        const previewBody = document.getElementById("previewBody");
+        this.classList.remove("active");
+        previewBody.innerHTML = "";
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const previewModal = document.getElementById("previewModal");
+        if (previewModal.classList.contains("active")) {
+          previewModal.classList.remove("active");
+          document.getElementById("previewBody").innerHTML = "";
+          return;
+        }
+        const modal = document.getElementById("worksModal");
+        if (modal.classList.contains("active")) {
+          modal.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      }
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e27484c737d691e',t:'MTc3NDUzOTkyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
